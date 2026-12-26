@@ -60,11 +60,11 @@ CREATE TABLE grupos (
 
 -- 7. MIEMBROS DEL GRUPO
 CREATE TABLE grupo_miembros (
+    id              BIGSERIAL PRIMARY KEY,
     grupo_id        BIGINT NOT NULL REFERENCES grupos(id) ON DELETE CASCADE,
     actividad_id    BIGINT NOT NULL REFERENCES actividades(id) ON DELETE CASCADE,
     estudiante_id   BIGINT NOT NULL REFERENCES usuarios(id) ON DELETE CASCADE,
     unido_en        TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    PRIMARY KEY (grupo_id, estudiante_id),
     UNIQUE (actividad_id, estudiante_id)
 );
 
