@@ -1,14 +1,19 @@
 package com.fairtrack.fairtrack_backend.modelo;
 
 import jakarta.persistence.*;
-import lombok.*;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
 import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "tareas")
-@Getter @Setter
-@NoArgsConstructor @AllArgsConstructor
-@Builder
+@Getter
+@Setter
+@AllArgsConstructor
+@NoArgsConstructor
 public class Tarea {
 
     @Id
@@ -31,7 +36,6 @@ public class Tarea {
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 20)
-    @Builder.Default
     private EstadoTarea estado = EstadoTarea.PENDIENTE;
 
     @Column(name = "fecha_limite")

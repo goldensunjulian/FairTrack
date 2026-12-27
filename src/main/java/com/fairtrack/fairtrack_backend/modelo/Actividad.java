@@ -1,14 +1,19 @@
 package com.fairtrack.fairtrack_backend.modelo;
 
 import jakarta.persistence.*;
-import lombok.*;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
 import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "actividades")
-@Getter @Setter
-@NoArgsConstructor @AllArgsConstructor
-@Builder
+@Getter
+@Setter
+@AllArgsConstructor
+@NoArgsConstructor
 public class Actividad {
 
     @Id
@@ -30,7 +35,6 @@ public class Actividad {
 
     @Enumerated(EnumType.STRING)
     @Column(name = "modo_armado", nullable = false, length = 20)
-    @Builder.Default
     private ModoArmado modoArmado = ModoArmado.AUTOINSCRIPCION;
 
     @Column(name = "fecha_limite_grupos", nullable = false)
